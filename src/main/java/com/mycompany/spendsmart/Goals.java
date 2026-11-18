@@ -1,17 +1,23 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.spendsmart;
+
+import java.util.ArrayList;
 
 public class Goals {
 
+    private String id;
     private String nama;
     private double target;
+    private double terkumpul;
+    private ArrayList<String> catatan = new ArrayList<>();
 
-    public Goals(String nama, double target) {
+    public Goals(String id, String nama, double target) {
+        this.id = id;
         this.nama = nama;
         this.target = target;
+    }
+
+    public String getId() {
+        return id;
     }
 
     public String getNama() {
@@ -32,11 +38,25 @@ public class Goals {
         }
     }
 
-    public double hitungPersen(double saldo) {
+    public double getTerkumpul() {
+        return terkumpul;
+    }
+
+    public ArrayList<String> getCatatan() {
+        return new ArrayList<>(catatan);
+    }
+
+    // Dana goal ini hanya bertambah lewat setoran khusus goal (terpisah dari saldo)
+    public void tambahSetoran(String waktu, double nominal) {
+        terkumpul = terkumpul + nominal;
+        catatan.add(waktu + "   +" + Transaksi.rupiah(nominal));
+    }
+
+    public double hitungPersen() {
         if (target <= 0) {
             return 0;
         }
-        double persen = saldo / target * 100;
+        double persen = terkumpul / target * 100;
         if (persen > 100) {
             persen = 100;
         }
@@ -46,16 +66,16 @@ public class Goals {
         return persen;
     }
 
-    public double hitungSisa(double saldo) {
-        double sisa = target - saldo;
+    public double hitungSisa() {
+        double sisa = target - terkumpul;
         if (sisa < 0) {
             sisa = 0;
         }
         return sisa;
     }
 
-    public String pesanMotivasi(double saldo) {
-        double persen = hitungPersen(saldo);
+    public String pesanMotivasi() {
+        double persen = hitungPersen();
         if (persen >= 100) {
             return "Selamat! Target tercapai, kamu hebat!";
         } else if (persen >= 75) {
