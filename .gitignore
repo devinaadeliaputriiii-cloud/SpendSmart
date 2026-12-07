@@ -1,1 +1,6 @@
-/target/
+target/
+*.class
+riwayat.csv
+riwayat-export.csv
+.idea/
+.vscode/
